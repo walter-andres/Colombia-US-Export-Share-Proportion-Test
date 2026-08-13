@@ -1,0 +1,57 @@
+Extracted 16 years from /Users/walter/Library/Mobile Documents/com~apple~CloudDocs/UnicoWalterAndres/DataSets/anex-EXPORTACIONES-SerieHistorica1970-jun2026.xls
+Wrote /Users/walter/Projects/Colombia-US-Export-Share-Proportion-Test/data/us_export_share_2002_2017.csv
+########################################################################
+  DID THE PROPORTION OF YEARS WITH AN ABOVE-MEDIAN U.S. SHARE
+  OF COLOMBIA'S EXPORTS DIFFER BETWEEN URIBE AND SANTOS?
+  Two-proportion z-test — DANE exportaciones, Dólares FOB
+########################################################################
+
+Source: DANE, Exportaciones de Colombia según países de destino,
+        sheet Serie 1970-2026 (series through June 2026).
+Metric: Dólares FOB.  Destination: Estados Unidos de América (ISO 840).
+Denominator: Total national exports (row Total).
+
+Cutoff: median annual U.S. share across the combined 16 years
+        (Uribe 2002–2010 and Santos 2011–2017).
+Classification: 1 if share > median, 0 if share ≤ median.
+
+Year  Admin   US Dólares FOB      Total Dólares FOB   Share %  Above
+--------------------------------------------------------------------------
+2002  Uribe        5,163,662,244      11,975,388,697    43.12    1
+2003  Uribe        5,779,440,516      13,128,524,194    44.02    1
+2004  Uribe        6,611,138,247      16,788,327,840    39.38    1
+2005  Uribe        8,480,263,431      21,146,086,626    40.10    1
+2006  Uribe        9,682,538,562      24,511,970,118    39.50    1
+2007  Uribe       10,104,112,307      30,279,238,918    33.37    0
+2008  Uribe       13,736,664,380      36,786,375,287    37.34    0
+2009  Uribe       12,878,923,979      32,846,326,710    39.21    1
+2010  Uribe       16,764,472,378      39,713,336,400    42.21    1
+2011  Santos      21,969,134,251      56,914,939,110    38.60    1
+2012  Santos      21,833,283,831      60,125,165,918    36.31    0
+2013  Santos      18,461,589,765      58,826,371,009    31.38    0
+2014  Santos      14,223,726,509      54,856,754,567    25.93    0
+2015  Santos      10,008,331,730      36,017,521,665    27.79    0
+2016  Santos      10,210,941,731      31,768,340,981    32.14    0
+2017  Santos      10,615,214,393      38,021,860,310    27.92    0
+
+=== Two-proportion z-test — Uribe vs Santos ===
+  H0: p_U = p_S
+  H1: p_U ≠ p_S                         two-sided, alpha = 0.05
+
+  Combined-period median U.S. share     = 37.9708%
+  (median of 16 annual shares, 2002–2017)
+
+  Uribe  (2002–2010)  x/n  = 7/9   p_U = 0.7778   95% Wilson CI [0.453, 0.937]
+  Santos (2011–2017)  x/n  = 1/7   p_S = 0.1429   95% Wilson CI [0.026, 0.513]
+  difference p_U − p_S                  = +0.6349
+  95% Newcombe CI for the difference    = [+0.142, +0.832]
+  pooled proportion under H0            = 0.5000
+  z (pooled two-proportion test)        = 2.5198
+  two-sided p-value                     = 0.0117
+  Fisher's exact two-sided p-value      = 0.0406  (odds ratio 21.00)
+  Decision: REJECT H0
+  Conclusion: the proportion of years with an above-median U.S.
+  export share differed between the Uribe and Santos administrations.
+
+Plot saved to: /Users/walter/Projects/Colombia-US-Export-Share-Proportion-Test/us_export_share_proportion.png
+Classified series saved to: /Users/walter/Projects/Colombia-US-Export-Share-Proportion-Test/data/us_export_share_2002_2017.csv
